@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioPhDTracker</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/logo.png" alt="" width="56" height="56"><div><h1>BioPhDTracker</h1><p id="summary" class="muted"></p></div></div>
+  <div class="actions">
+    <button id="add" class="primary">Add program</button>
+    <button id="refresh" class="chartOnly">Refresh all</button>
+    <button id="save" class="chartOnly">Save chart as image</button>
+    <button id="settings" class="chartOnly">Spreadsheets</button>
+    <button id="checkFill" class="checkOnly">Add programs from charts</button>
+    <button id="clear" class="danger">Clear all</button>
+  </div>
+  <div role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-checklist" aria-controls="checklist">Your Programs</button>
+    <button role="tab" id="tab-invites" aria-controls="full">Interviews</button>
+    <button role="tab" id="tab-offers" aria-controls="full">Acceptances</button>
+    <button role="tab" id="tab-about" aria-controls="about">About BioPhDTracker</button>
+  </div>
+</header>
+<div id="notice" role="status" hidden><span></span> <button id="undo" hidden>Undo</button></div>
+<main>
+  <section id="empty" hidden>
+    <h2 id="emptyTitle"></h2><p id="emptyText"></p>
+    <p><button id="add2" class="primary">Add program</button> <button id="examples">Load 8 example programs</button></p>
+  </section>
+  <div id="full" role="tabpanel">
+    <section class="card">
+      <h2 id="chartTitle"></h2>
+      <label class="muted" id="rejLabel"><input type="checkbox" id="rejections"> Show past rejections</label>
+      <div id="chart"></div>
+    </section>
+    <section class="card">
+      <h2>Programs</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Program</th><th>This cycle</th><th id="expHead"></th><th>Confidence</th><th id="extraHead"></th><th>Past rejections</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p class="muted" id="method"></p>
+    </section>
+  </div>
+  <div id="checklist" role="tabpanel" aria-labelledby="tab-checklist"></div>
+  <section id="about" class="card" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+    <h2>About BioPhDTracker</h2>
+    <p>BioPhDTracker is a resource for prospective PhD students in the biological sciences that tracks and compares crucial dates throughout the graduate application process! The data gathered here is taken from forum posts (e.g. GradCafe) and active spreadsheets, so it is very recent. Do note that the information here is crowdsourced, so any inaccurate data visualized is only what was available.</p>
+  </section>
+</main>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearText"><form method="dialog">
+  <h2 id="clearTitle">Are you sure?</h2>
+  <p id="clearText"></p>
+  <p class="error" role="alert"></p>
+  <menu><button value="cancel" autofocus>Cancel</button><button type="button" id="clearYes" class="danger">Clear all</button></menu>
+</form></dialog>
+<dialog id="addDialog"><form method="dialog">
+  <h2 id="addTitle"></h2>
+  <label>Search by university or program<input id="search" type="search" autocomplete="off" placeholder="e.g. Yale ecology"></label>
+  <ul id="results"></ul>
+  <h3>Not listed? Type it in</h3>
+  <div class="pair"><label>University<input id="newUni" autocomplete="off"></label><label>Program<input id="newProg" autocomplete="off"></label></div>
+  <p class="error" role="alert"></p>
+  <menu><button value="cancel">Close</button><button type="button" id="addTyped" class="primary">Add typed program</button></menu>
+</form></dialog>
+<dialog id="detail"><form method="dialog">
+  <h2 id="dTitle"></h2><div id="dBody"></div>
+  <h3>Your information</h3>
+  <div class="pair"><label>University<input id="eUni"></label><label>Program<input id="eProg"></label></div>
+  <label>Other names for this program, separated by semicolons<input id="eAlso" placeholder="e.g. Darwinian Sciences; CEB"></label>
+  <div class="pair"><label>Invite date you know of<input id="eInvite" type="date"></label><label>Acceptance date you know of<input id="eOffer" type="date"></label></div>
+  <label>Deadline, if different<input id="eDeadline" type="date"></label>
+  <label>Notes<textarea id="eNotes" rows="4"></textarea></label>
+  <p class="error" role="alert"></p>
+  <menu><button type="button" id="dRemove" class="danger">Remove</button><span class="grow"></span><button value="cancel">Close</button><button type="button" id="dRefresh">Refresh</button><button type="button" id="dSave" class="primary">Save changes</button></menu>
+</form></dialog>
+<dialog id="sheetDialog"><form method="dialog">
+  <h2>Applicant spreadsheets</h2>
+  <p class="muted">These change every year. When applicants start a new one, paste its link here. It must have the same columns as the current ones and be open to anyone with the link.</p>
+  <div id="sheetRows"></div><button type="button" id="sheetAdd">Add spreadsheet</button>
+  <p class="error" role="alert"></p>
+  <menu><button value="cancel">Cancel</button><button type="button" id="sheetSave" class="primary">Save</button></menu>
+</form></dialog>
+<script src="/app.js"></script>
+</body></html>

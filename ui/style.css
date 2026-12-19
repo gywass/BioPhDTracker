@@ -1,0 +1,37 @@
+:root{color-scheme:light dark;--page:#f5f3ea;--surface:#fffefa;--ink:#1d2b21;--muted:#5d6a5f;--grid:#e6e3d6;--axis:#bfc3b3;--window:#00802b;--past:#e0a100;--now:#7a3f8f;--good:#00702a;--bad:#a03a22;--accent:#00802b;--accent-ink:#fff;--tint:#e7f0e2}
+@media(prefers-color-scheme:dark){:root{--page:#0f1612;--surface:#17201a;--ink:#edf1ea;--muted:#a3b0a5;--grid:#2a362d;--axis:#46554a;--window:#2a9348;--past:#c79200;--now:#a97bc4;--good:#6cc585;--bad:#e8836a;--accent:#00802b;--accent-ink:#fff;--tint:#1f3326}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 24px 0;background:var(--surface);border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:2}
+h1{font-size:19px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:18px 0 6px}p{margin:0 0 8px}header p{margin:2px 0 0}
+main{padding:20px 24px;max-width:1280px;margin:auto}.muted{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}button.danger{color:var(--bad)}
+button.link{border:0;background:none;padding:0;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:16px;margin-bottom:20px}
+#notice{padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--grid)}
+#empty{text-align:center;padding:64px 16px}#chart{position:relative;margin-top:8px}#chart svg{display:block;width:100%}#chart [data-mark]{cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:8px;max-width:280px;font-size:12px;box-shadow:0 2px 8px #0003}
+.tip b,.tip span{display:block}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--grid)}th{color:var(--muted);font-weight:500;white-space:nowrap}
+td.name{min-width:190px;font-weight:500}td.name small,td small{display:block;font-weight:400;color:var(--muted)}td.act{white-space:nowrap}td.act button{padding:3px 8px}.warn{color:var(--bad)}
+.out{color:var(--good);font-weight:500}
+dialog{width:min(680px,94vw);max-height:88vh;overflow:auto;border:1px solid var(--axis);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px}dialog::backdrop{background:#0006}
+label{display:block;margin:8px 0}#full label{margin:0}input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;padding:7px 8px;margin-top:3px;border:1px solid var(--axis);border-radius:6px;background:var(--page);color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}menu{display:flex;gap:8px;justify-content:flex-end;padding:0;margin:16px 0 0}.grow{flex:1}.error{color:var(--bad);min-height:1.4em;margin:8px 0 0}
+#results{list-style:none;padding:0;margin:8px 0;height:230px;overflow:auto;border:1px solid var(--grid);border-radius:6px}#results li{padding:0;border-bottom:1px solid var(--grid)}#results button{width:100%;border:0;border-radius:0;text-align:left;padding:7px 10px}#results button:hover{background:var(--page)}#results p{padding:10px}
+#dBody ul{padding-left:18px;margin:4px 0;max-height:170px;overflow:auto}#dBody dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0}#dBody dt{color:var(--muted)}#dBody dd{margin:0}
+.sheet{border-bottom:1px solid var(--grid);padding-bottom:10px;margin-bottom:10px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.pair{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+.brand{display:flex;gap:12px;align-items:center}.brand img{display:block}
+[role=tablist]{display:flex;gap:4px;width:100%}[role=tab]{border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:none;color:var(--muted);padding:8px 16px;font-weight:500}[role=tab]:hover{background:var(--tint);color:var(--ink)}[role=tab][aria-selected=true]{border-bottom-color:var(--good);color:var(--ink)}
+#checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;align-items:start}.check{margin:0}.check header{all:unset;display:flex;justify-content:space-between;gap:8px;align-items:start}.check h2{margin:0}.check .count{margin:2px 0 8px}
+.check progress{width:100%;height:6px;display:block;margin-bottom:8px;border:0;border-radius:3px;background:var(--grid);overflow:hidden;appearance:none}.check progress::-webkit-progress-bar{background:var(--grid)}.check progress::-webkit-progress-value{background:var(--window)}
+.check ul{list-style:none;margin:0;padding:0}.check li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--grid);min-height:42px}.check li label{flex:1;margin:0;display:flex;gap:9px;align-items:center;cursor:pointer;overflow-wrap:anywhere}.check li.done label{color:var(--good);font-weight:500}
+.check input[type=checkbox],#full input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;vertical-align:-4px}.check input[type=date]{width:auto;margin:0;padding:3px 6px;font-size:12px}.check .x{border:0;background:none;color:var(--muted);padding:2px 7px;font-size:16px}.check form{display:flex;gap:8px;margin-top:12px}.check form input{margin:0}
+#full td:nth-child(2){min-width:150px}
+.scroll{position:relative}
+[role=tablist]{flex-wrap:wrap}#tab-about{margin-left:auto}
+#about p{max-width:70ch;font-size:15px;line-height:1.6;margin:8px 0}
+#chart .remove{cursor:pointer}#chart .remove:hover rect{fill:var(--tint)}#clearDialog{max-width:440px}
