@@ -1,0 +1,32 @@
+# Builds and tests the app on each system. The finished files appear under the run's "Artifacts".
+name: Build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: Mac-ARM, os: macos-latest}
+          - {name: Mac-Intel, os: macos-15-intel}
+          - {name: Windows-Intel, os: windows-latest}
+          - {name: Linux-Intel, os: ubuntu-22.04}  # an older system, so the app also runs on newer ones
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python build.py --check
+        env:
+          BROWSER: "${{ runner.os == 'Linux' && 'google-chrome --headless=new --no-sandbox %s &' || '' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BioPhDTracker-${{ matrix.name }}
+          path: dist/BioPhDTracker-*
+          if-no-files-found: error
