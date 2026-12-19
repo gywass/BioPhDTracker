@@ -6,6 +6,10 @@ A small desktop app for bioscience PhD applicants, with these sections:
 - **Interviews**: when interview invites usually arrive, and which are out this cycle.
 - **Acceptances**: the same chart for acceptances.
 
+## Download it
+
+Get the file for your computer from the [download page](https://github.com/gywass/BioPhDTracker/releases/latest). There are versions for Windows, Mac and Linux.
+
 ## Open it
 
 The app isn't registered with Apple or Microsoft, so a downloaded copy is blocked or questioned the first time.
